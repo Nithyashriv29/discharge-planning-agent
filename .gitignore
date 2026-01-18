@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual env
+venv/
+.env/
+
+# ML artifacts
+*.pkl
+api/models/
+
+# Dataset
+dataset/
+
+# OS
+.DS_Store
+Thumbs.db

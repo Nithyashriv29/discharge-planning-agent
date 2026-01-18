@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+
+            /* ✅ Background Image from static folder */
+            background: url("{{ url_for('static', filename='Do.jpg') }}") 
+                        no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* Dark overlay */
+        .overlay {
+            background: rgba(0, 0, 0, 0.6);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: white;
+            width: 520px;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0px 15px 30px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #374151;
+        }
+
+        .value {
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .risk {
+            color: #b91c1c;
+        }
+
+        .note {
+            margin-top: 15px;
+            color: #374151;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            text-decoration: none;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            background: #1e40af;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="overlay">
+    <div class="card">
+        <h1>📊 Prediction Result</h1>
+
+        <div class="row">
+            <div class="label">Estimated Length of Stay</div>
+            <div class="value">{{ los }} days</div>
+        </div>
+
+        <div class="row">
+            <div class="label">Decision</div>
+            <div class="value">{{ decision }}</div>
+        </div>
+
+        <div class="row">
+            <div class="label">Risk Level</div>
+            <div class="value risk">{{ risk }}</div>
+        </div>
+
+        <div class="note">
+            <strong>Doctor Note:</strong> {{ message }}
+        </div>
+
+        <a href="/" class="back">🔁 Back</a>
+    </div>
+</div>
+
+</body>
+</html>
